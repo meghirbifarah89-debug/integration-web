@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Activité 5 - Événement dans une fonction</title>
+  <!-- React 17 + ReactDOM + Babel (CDN), comme dans le cours -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Activité 5 : vérifier l'état de la console après l'exécution de la fonction
+    // (ouvrir la console : F12 > Console)
+
+    // Version 1 : pas d'événement -> rien dans la console
+    function FunctionClickSansEvenement() {
+      return (
+        <div>
+          <button>cliquer ici (sans événement)</button>
+        </div>
+      );
+    }
+
+    // Version 2 : utilisation d'un événement (camelCase : onClick)
+    function FunctionClick() {
+      function clickHandler() {
+        console.log("Bouton cliqué");
+      }
+      return (
+        <div>
+          {/* On passe la fonction, on ne l'appelle PAS : onClick={clickHandler} */}
+          {/* onClick={clickHandler()} serait faux : la fonction s'exécuterait au chargement */}
+          <button onClick={clickHandler}>cliquer ici</button>
+        </div>
+      );
+    }
+
+    ReactDOM.render(
+      <div>
+        <FunctionClickSansEvenement />
+        <br />
+        <FunctionClick />
+      </div>,
+      document.getElementById("root")
+    );
+    // Résultat : chaque clic sur "cliquer ici" affiche "Bouton cliqué" dans la console.
+  </script>
+</body>
+</html>

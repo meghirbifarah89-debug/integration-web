@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Activité 4 - Stateless et Stateful</title>
+  <!-- React 17 + ReactDOM + Babel (CDN), comme dans le cours -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Activité 4 : afficher le message de bienvenue sans et avec état
+
+    // Stateless Component : utilise seulement les props (non modifiables)
+    class Bienvenue extends React.Component {
+      render() {
+        return <h1>T'es le bienvenue {this.props.saisie}!</h1>;
+      }
+    }
+
+    // Stateful Component : possède un état (this.state)
+    class BienvenueState extends React.Component {
+      constructor(props) {
+        super(props);
+        // Extraction du prénom à partir de la prop
+        let prenom = this.props.saisie.split(" ")[0];
+        // Modification de l'état de la propriété sur l'état actuel
+        this.state = { saisie: prenom };
+      }
+
+      render() {
+        return <h1>Bonjour {this.state.saisie}!</h1>;
+      }
+    }
+
+    ReactDOM.render(
+      <div>
+        <Bienvenue saisie="Foulen Ben Foulen" />
+        <BienvenueState saisie="Foulen Ben Foulen" />
+      </div>,
+      document.getElementById("root")
+    );
+    // Résultat :
+    //   T'es le bienvenue Foulen Ben Foulen!   (sans état : la prop entière)
+    //   Bonjour Foulen!                        (avec état : seulement le prénom)
+  </script>
+</body>
+</html>

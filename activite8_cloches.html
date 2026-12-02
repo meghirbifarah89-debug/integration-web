@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Activité 8 - Les deux cloches</title>
+  <!-- React 17 + ReactDOM + Babel (CDN), comme dans le cours -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    /* Style pour redimensionner les cloches */
+    .cloche {
+      width: 120px;
+      height: 120px;
+      display: block;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Activité 8 : ajouter les deux cloches
+    // Au passage de la souris sur la cloche grise :
+    //   - le message et le bouton changent (comme l'activité 7)
+    //   - la cloche grise est remplacée par la cloche qui sonne
+
+    class App extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = {
+          msg: "Veuillez vous inscrire",
+          ins: "Inscription",
+          cloche: "images/cloche_grise.svg",
+        };
+      }
+
+      styles = {
+        fontWeight: "bold", // correction : fontStyle: "bold" n'a pas d'effet en CSS
+        color: "teal",
+      };
+
+      Changement = () => {
+        this.setState({
+          msg: "Suivez les màj",
+          ins: "Déjà inscrit",
+          cloche: "images/cloche_sonne.svg",
+        });
+      };
+
+      render() {
+        return (
+          <div>
+            <h1 style={this.styles}>{this.state.msg}</h1>
+            <button onClick={this.Changement}>{this.state.ins}</button>
+            {/* onMouseOver = passage de la souris */}
+            <img
+              className="cloche"
+              src={this.state.cloche}
+              alt="cloche"
+              onMouseOver={this.Changement}
+            />
+          </div>
+        );
+      }
+    }
+
+    ReactDOM.render(<App />, document.getElementById("root"));
+  </script>
+</body>
+</html>

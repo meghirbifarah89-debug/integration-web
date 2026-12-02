@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Activité 1 - Message de bienvenue</title>
+  <!-- React 17 + ReactDOM + Babel (CDN), comme dans le cours -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <!-- Par convention : le nœud DOM racine -->
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Activité 1 : afficher un message de bienvenue à l'aide de React
+    // Un élément React = le bloc élémentaire d'une application React
+    const element = <strong>Bienvenue à tous</strong>;
+
+    // ReactDOM.render(élément, nœud DOM racine)
+    ReactDOM.render(element, document.getElementById("root"));
+  </script>
+</body>
+</html>

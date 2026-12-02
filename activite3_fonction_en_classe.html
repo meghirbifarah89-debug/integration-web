@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Activité 3 - Fonction Bienvenue en classe</title>
+  <!-- React 17 + ReactDOM + Babel (CDN), comme dans le cours -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Activité 3 (diapo 10) : transformer la fonction Bienvenue en classe Bienvenue
+
+    // AVANT : composant fonctionnel
+    function BienvenueFonction(props) {
+      return <h2>Vous êtes le/la bienvenue, {props.prenom}</h2>;
+    }
+
+    // APRÈS : composant classe
+    // 1. classe ES6 de même nom qui étend React.Component
+    // 2. méthode render()
+    // 3. le corps de la fonction est déplacé dans render()
+    // 4. props est remplacé par this.props
+    // 5. la déclaration de la fonction est supprimée
+    class Bienvenue extends React.Component {
+      render() {
+        return <h2>Vous êtes le/la bienvenue, {this.props.prenom}</h2>;
+      }
+    }
+
+    const elt = (
+      <div>
+        <BienvenueFonction prenom="Foulen" />
+        <Bienvenue prenom="Foulen" />
+      </div>
+    );
+
+    ReactDOM.render(elt, document.getElementById("root"));
+
+    // Que remarquez-vous ?
+    // -> Le résultat affiché est identique.
+    // -> La classe doit obligatoirement avoir une méthode render().
+    // -> Dans la classe, on écrit this.props au lieu de props.
+  </script>
+</body>
+</html>

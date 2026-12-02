@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Activité 3 - Activité 2 avec un composant</title>
+  <!-- React 17 + ReactDOM + Babel (CDN), comme dans le cours -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Activité 3 (diapo 8) : réécrire l'activité 2 en utilisant un composant
+
+    const apprenant = {
+      nomApprenant: "Foulen",
+      prenomApprenant: "Ben Foulen",
+    };
+
+    function accueilEtudiant(apprenant) {
+      return apprenant.nomApprenant + " " + apprenant.prenomApprenant;
+    }
+
+    // Composant déclaré sous forme de CLASSE
+    class NomComposant extends React.Component {
+      render() {
+        return (
+          <strong>
+            Bonne découverte de React {accueilEtudiant(this.props.apprenant)}
+          </strong>
+        );
+      }
+    }
+
+    // Le même composant déclaré sous forme de FONCTION
+    function NomComposantFonction(props) {
+      return (
+        <strong>
+          Bonne découverte de React {accueilEtudiant(props.apprenant)}
+        </strong>
+      );
+    }
+
+    ReactDOM.render(
+      <div>
+        <p><NomComposant apprenant={apprenant} /></p>
+        <p><NomComposantFonction apprenant={apprenant} /></p>
+      </div>,
+      document.getElementById("root")
+    );
+  </script>
+</body>
+</html>

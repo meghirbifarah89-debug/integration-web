@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Activité 7 - State et Event</title>
+  <!-- React 17 + ReactDOM + Babel (CDN), comme dans le cours -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Activité 7 : "Veuillez vous inscrire" + [Inscription]
+    //   --clic-->   "Suivez les màj"       + [Déjà inscrit]
+
+    class App extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = {
+          msg: "Veuillez vous inscrire",
+          ins: "Inscription",
+        };
+      }
+
+      // Propriété de classe (en dehors du constructeur)
+      styles = {
+        fontWeight: "bold", // correction : fontStyle: "bold" n'a pas d'effet en CSS
+        color: "teal",
+      };
+
+      // Fonction fléchée (arrow function) : elle garde le "this" du composant,
+      // sinon this.setState serait undefined lors du clic.
+      Changement = () => {
+        this.setState({
+          msg: "Suivez les màj",
+          ins: "Déjà inscrit",
+        });
+      };
+
+      render() {
+        return (
+          <div>
+            <h1 style={this.styles}>{this.state.msg}</h1>
+            <button onClick={this.Changement}>{this.state.ins}</button>
+          </div>
+        );
+      }
+    }
+
+    ReactDOM.render(<App />, document.getElementById("root"));
+  </script>
+</body>
+</html>

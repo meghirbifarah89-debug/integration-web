@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Activité 6 - Événement dans une classe</title>
+  <!-- React 17 + ReactDOM + Babel (CDN), comme dans le cours -->
+  <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // Activité 6 : vérifier l'état de la console après l'exécution de la classe
+    // (ouvrir la console : F12 > Console)
+
+    // Version 1 : pas d'événement -> rien dans la console
+    class ClassClickSansEvenement extends React.Component {
+      render() {
+        return (
+          <div>
+            <button>Presser ici (sans événement)</button>
+          </div>
+        );
+      }
+    }
+
+    // Version 2 : utilisation d'un événement
+    // Correction : dans une classe, une méthode s'écrit SANS le mot-clé "function"
+    class ClassClick extends React.Component {
+      clickHandler() {
+        console.log("Bouton cliqué");
+      }
+
+      render() {
+        return (
+          <div>
+            <button onClick={this.clickHandler}>Presser ici</button>
+          </div>
+        );
+      }
+    }
+
+    ReactDOM.render(
+      <div>
+        <ClassClickSansEvenement />
+        <br />
+        <ClassClick />
+      </div>,
+      document.getElementById("root")
+    );
+    // Résultat : chaque clic sur "Presser ici" affiche "Bouton cliqué" dans la console.
+  </script>
+</body>
+</html>
