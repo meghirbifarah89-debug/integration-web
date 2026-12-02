@@ -1,0 +1,51 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f5f7fa;
+}
+
+.App {
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+section {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  padding: 10px 25px 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+h2 {
+  color: #2e5c9a;
+  font-size: 20px;
+}
+
+form {
+  margin: 15px 0;
+}
+
+.resultat {
+  font-size: 18px;
+  color: #333;
+}
+
+/* Application : formulaire aligné à gauche comme sur la diapo */
+.formulaire {
+  text-align: left;
+  font-family: "Times New Roman", serif;
+}
+
+.formulaire textarea {
+  vertical-align: top;
+}
+
+.resume {
+  margin-top: 15px;
+  padding: 10px 15px;
+  background-color: #eef4fb;
+  border-radius: 6px;
+}
