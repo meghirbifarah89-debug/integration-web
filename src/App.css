@@ -1,0 +1,13 @@
+.App {
+  text-align: center;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 30px;
+}
+
+nav li {
+  margin: 4px 0;
+}
